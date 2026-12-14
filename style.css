@@ -1,0 +1,594 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #080b20;
+    color: white;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 8, 25, 0.95);
+    border-bottom: 1px solid rgba(255, 211, 106, 0.3);
+}
+
+.logo {
+    font-family: 'Cinzel', serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: #ffd36a;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar nav a:hover {
+    color: #ffd36a;
+}
+
+.nav-btn {
+    background: transparent;
+    border: 1px solid #ffd36a;
+    color: #ffd36a;
+    padding: 10px 22px;
+    border-radius: 25px;
+}
+
+/* BUTTONS */
+
+.start-btn {
+    padding: 15px 35px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ffe6a1, #d49b35);
+    color: #171124;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.start-btn:hover:not(:disabled) {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #d49b3580;
+}
+
+.start-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.explore-btn {
+    padding: 14px 30px;
+    border: 1px solid #ffd36a;
+    border-radius: 30px;
+    color: #ffd36a;
+    display: inline-block;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 650px;
+    padding: 80px 7%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    background:
+        linear-gradient(rgba(5, 8, 28, 0.4),
+            rgba(5, 8, 28, 0.9)),
+        url("home_castle.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 850px;
+}
+
+.subtitle {
+    color: #ffd36a;
+    font-family: 'Cinzel', serif;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 7vw, 75px);
+    color: #fff0c5;
+    margin-bottom: 25px;
+}
+
+.hero h1 span,
+.kingdoms h2 span {
+    display: block;
+    color: #ffd36a;
+}
+
+.description {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    color: #ddd;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.castle-area {
+    display: none;
+}
+
+/* KINGDOMS */
+
+.kingdoms {
+    padding: 90px 7%;
+    text-align: center;
+    background: radial-gradient(circle at top, #202448, #080b20);
+}
+
+.kingdoms h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 40px;
+    margin-bottom: 45px;
+}
+
+.kingdom-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.kingdom-card {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 30px 20px;
+    border: 1px solid #ffd36a55;
+    border-radius: 18px;
+    background: #171d3b;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.kingdom-card:nth-child(1) {
+    background-image: linear-gradient(#080b2055, #080b20dd), url("equality_kingdom.jpg");
+}
+
+.kingdom-card:nth-child(2) {
+    background-image: linear-gradient(#080b2055, #080b20dd), url("privacy_zone.jpg");
+}
+
+.kingdom-card:nth-child(3) {
+    background-image: linear-gradient(#080b2055, #080b20dd), url("freedom_island.jpg");
+}
+
+.kingdom-card:nth-child(4) {
+    background-image: linear-gradient(#080b2055, #080b20dd), url("justice_mission.jpg");
+}
+
+.kingdom-card:nth-child(5) {
+    background-image: linear-gradient(#080b2055, #080b20dd), url("accessibility_world.jpg");
+}
+
+.kingdom-card:hover {
+    transform: translateY(-10px);
+    border-color: #ffd36a;
+    box-shadow: 0 10px 30px #ffd36a33;
+}
+
+.kingdom-card .icon {
+    font-size: 42px;
+}
+
+.kingdom-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #ffe3a0;
+    margin: 15px 0;
+}
+
+/* GAME SECTION */
+
+.game-section,
+.result-screen {
+    display: none;
+    min-height: 85vh;
+    padding: 50px 7%;
+    text-align: center;
+    background:
+        linear-gradient(#080b20bb, #080b20ee),
+        url("equality_kingdom.jpg") center/cover no-repeat;
+}
+
+.game-container {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.game-container h1 {
+    font-family: 'Cinzel', serif;
+    color: #ffd36a;
+    margin-bottom: 25px;
+}
+
+.score-box {
+    display: inline-block;
+    padding: 12px 30px;
+    background: #202448;
+    border: 1px solid #ffd36a;
+    border-radius: 25px;
+    color: #ffd36a;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.progress-box {
+    margin: 20px;
+    color: #ddd;
+}
+
+.question-card {
+    padding: 40px 30px;
+    background: rgba(10, 14, 40, 0.95);
+    border: 1px solid #ffd36a66;
+    border-radius: 20px;
+    box-shadow: 0 0 35px #0008;
+}
+
+.question-card h2 {
+    font-size: 22px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.answers-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.answer-btn {
+    padding: 17px;
+    border: 1px solid #777da0;
+    border-radius: 12px;
+    background: #202448;
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.answer-btn:hover:not(:disabled) {
+    border-color: #ffd36a;
+    background: #30385e;
+}
+
+.answer-btn.correct {
+    background: #176b42;
+    border-color: #39e58b;
+}
+
+.answer-btn.wrong {
+    background: #852d39;
+    border-color: #ff6979;
+}
+
+.answer-btn:disabled {
+    cursor: not-allowed;
+}
+
+.feedback {
+    min-height: 55px;
+    padding: 20px 5px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.feedback.correct-text {
+    color: #39e58b;
+}
+
+.feedback.wrong-text {
+    color: #ff6979;
+}
+
+.next-btn {
+    margin-top: 10px;
+}
+
+.back-btn {
+    padding: 12px 22px;
+    background: transparent;
+    color: #ffd36a;
+    border: 1px solid #ffd36a;
+    border-radius: 25px;
+}
+
+/* RESULTS */
+
+.result-screen {
+    min-height: 70vh;
+}
+
+.result-card {
+    max-width: 600px;
+    margin: 70px auto;
+    padding: 45px 25px;
+    background: #171d3b;
+    border: 1px solid #ffd36a;
+    border-radius: 20px;
+}
+
+.result-card h1,
+.result-card h2 {
+    font-family: 'Cinzel', serif;
+    color: #ffd36a;
+    margin-bottom: 20px;
+}
+
+.result-card h2 {
+    font-size: 50px;
+}
+
+.result-card p {
+    margin-bottom: 25px;
+}
+
+.result-card button {
+    margin: 8px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #02030fd9;
+    backdrop-filter: blur(8px);
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 450px;
+    padding: 45px 30px;
+    text-align: center;
+    border: 1px solid #d6ad50;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #202448, #0c1028);
+}
+
+.modal-content h2 {
+    color: #ffd36a;
+    font-family: 'Cinzel', serif;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    margin-bottom: 25px;
+}
+
+#playerName {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background: #0b1028;
+    color: white;
+    border: 1px solid #ffd36a;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #ffd36a;
+    font-size: 28px;
+}
+
+/* TEAM SECTION */
+
+.team-section {
+    padding: 90px 7%;
+    text-align: center;
+    background: radial-gradient(circle at top, #202448, #080b20);
+}
+
+.team-section h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 42px;
+    margin-bottom: 45px;
+}
+
+.team-section h2 span {
+    color: #ffd36a;
+}
+
+.team-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 35px;
+    background: linear-gradient(145deg, #202448, #10152f);
+    border: 1px solid #ffd36a;
+    border-radius: 22px;
+    box-shadow: 0 0 35px #ffd36a22;
+}
+
+.team-image-container {
+    width: 100%;
+    max-width: 550px;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 18px;
+    border: 2px solid #ffd36a;
+}
+
+.team-image-container img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    font-family: 'Cinzel', serif;
+    color: #ffd36a;
+    font-size: 28px;
+    margin: 30px 0;
+}
+
+.team-members {
+    display: grid;
+    gap: 12px;
+    text-align: left;
+}
+
+.team-members p {
+    padding: 13px 18px;
+    background: #080b20;
+    border: 1px solid #ffd36a44;
+    border-radius: 10px;
+    color: #fff0c5;
+    transition: 0.3s;
+}
+
+.team-members p:hover {
+    border-color: #ffd36a;
+    transform: translateX(5px);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    background: #050719;
+    color: #aeb3c9;
+    line-height: 2;
+}
+
+/* UNLOCK MESSAGE */
+
+.unlock-message {
+    margin: 25px auto;
+    padding: 20px;
+    max-width: 450px;
+    border: 2px solid #d4af37;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #172b46, #263e5c);
+    color: #ffd700;
+    animation: unlockGlow 1.5s infinite alternate;
+}
+
+.unlock-message h2 {
+    margin: 12px 0;
+    color: #ffd700;
+}
+
+.unlock-message p {
+    color: white;
+}
+
+@keyframes unlockGlow {
+    from {
+        box-shadow: 0 0 8px #d4af37;
+    }
+
+    to {
+        box-shadow: 0 0 25px #ffd700;
+    }
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero {
+        padding: 60px 20px;
+    }
+
+    .answers-container {
+        grid-template-columns: 1fr;
+    }
+
+    .question-card {
+        padding: 25px 15px;
+    }
+
+    .kingdoms h2,
+    .team-section h2 {
+        font-size: 28px;
+    }
+
+    .result-card button {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    .team-card {
+        padding: 20px 12px;
+    }
+
+    .team-members p {
+        font-size: 13px;
+    }
+}

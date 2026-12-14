@@ -1,0 +1,276 @@
+\
+<!DOCTYPE html>
+
+\<html lang="en">
+
+\
+
+<head> \
+    <meta charset="UTF-8"> \
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> \<title>RIGHTS QUEST\</title> \
+    <link rel="stylesheet" href="style.css"> \
+</head>
+
+\
+
+<body>
+
+    ```
+    <header class="navbar">
+
+        <div class="logo">
+            ✦ RIGHTS <span>QUEST</span>
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#kingdoms">Kingdoms</a>
+            <a href="#team">Our Team</a>
+        </nav>
+
+        <button class="nav-btn" onclick="startAdventure()">
+            PLAY NOW
+        </button>
+
+    </header>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">✧ THE REALM NEEDS A HERO ✧</p>
+
+            <h1>
+                A WORLD WORTH
+                <span>FIGHTING FOR</span>
+            </h1>
+
+            <p class="description">
+                Five kingdoms. Five fundamental rights.
+                One brave adventurer.
+
+                Begin your journey to restore the world
+                of Humanity and protect the rights
+                that belong to everyone.
+            </p>
+
+            <div class="buttons">
+
+                <button class="start-btn" onclick="startAdventure()">
+                    START ADVENTURE ➜
+                </button>
+
+                <a href="#kingdoms" class="explore-btn">
+                    Explore the Kingdoms ↓
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="castle-area">
+            <div class="moon"></div>
+            <div class="castle">🏰</div>
+            <div class="castle-text">THE KINGDOM OF HUMANITY</div>
+        </div>
+
+    </section>
+
+    <!-- KINGDOMS -->
+
+    <section class="kingdoms" id="kingdoms">
+
+        <p class="subtitle">A WORLD OF FIVE DESTINIES</p>
+
+        <h2>
+            Five Kingdoms.
+            <span>One Great Quest.</span>
+        </h2>
+
+        <div class="kingdom-container">
+
+            <div class="kingdom-card" onclick="openKingdom('equality')">
+                <div class="icon">⚖️</div>
+                <h3>Equality Kingdom</h3>
+                <p>The Kingdom of Equal Rights</p>
+            </div>
+
+            <div class="kingdom-card">
+                <div class="icon">🔐</div>
+                <h3>Privacy Zone</h3>
+                <p>The Sanctuary of Secrets</p>
+            </div>
+
+            <div class="kingdom-card">
+                <div class="icon">🕊️</div>
+                <h3>Freedom Island</h3>
+                <p>The Island of Expression</p>
+            </div>
+
+            <div class="kingdom-card">
+                <div class="icon">🏛️</div>
+                <h3>Justice Mission</h3>
+                <p>The Realm of Fairness</p>
+            </div>
+
+            <div class="kingdom-card">
+                <div class="icon">♿</div>
+                <h3>Accessibility World</h3>
+                <p>A World for Everyone</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- GAME -->
+
+    <section id="equalityGame" class="game-section">
+
+        <button class="back-btn" onclick="backToKingdoms()">
+            ← BACK TO KINGDOMS
+        </button>
+
+        <div class="game-container">
+
+            <p class="subtitle">⚖️ EQUALITY KINGDOM ⚖️</p>
+
+            <h1>THE QUEST FOR EQUALITY</h1>
+
+            <div class="score-box">
+                SCORE: <span id="score">0</span>
+            </div>
+
+            <div class="progress-box">
+                QUESTION <span id="questionNumber">1</span>
+                / <span id="totalQuestions">5</span>
+            </div>
+
+            <div class="question-card">
+
+                <h2 id="questionText"></h2>
+
+                <div id="answersContainer" class="answers-container"></div>
+
+                <div id="feedback" class="feedback"></div>
+
+                <button id="nextButton" class="start-btn next-btn" onclick="nextQuestion()" disabled>
+                    NEXT QUESTION ➜
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RESULT -->
+
+    <section id="resultScreen" class="result-screen">
+
+        <div class="result-card">
+
+            <h1>QUEST COMPLETED!</h1>
+
+            <p>Your final score:</p>
+
+            <h2 id="finalScore">0 / 5</h2>
+
+            <p id="resultMessage"></p>
+
+            <button class="start-btn" onclick="restartGame()">
+                PLAY AGAIN
+            </button>
+
+            <button class="explore-btn" onclick="backToKingdoms()">
+                BACK TO KINGDOMS
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- PLAYER MODAL -->
+
+    <div class="modal" id="nameModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <h2>Welcome, Adventurer!</h2>
+
+            <p>Enter your name to begin your journey.</p>
+
+            <input type="text" id="playerName" placeholder="Enter your name..." maxlength="22">
+
+            <button class="start-btn" onclick="enterGame()">
+                ENTER THE KINGDOM ➜
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- OUR TEAM -->
+
+    <section class="team-section" id="team">
+
+        <p class="subtitle">✦ THE PEOPLE BEHIND THE QUEST ✦</p>
+
+        <h2>MEET <span>OUR TEAM</span></h2>
+
+        <div class="team-card">
+
+            <div class="team-image-container">
+
+                <img src="TEAM.jpg" alt="RIGHTS QUEST Team">
+
+            </div>
+
+            <h3>OUR TEAM</h3>
+
+            <div class="team-members">
+
+                <p>01. Hanan Hatem Abdel Sattar Hussein</p>
+
+                <p>02. Eman Abdullah Mahdi Mohammed</p>
+
+                <p>03. Hanan Alaa Mohammed</p>
+
+                <p>04. Jana Waleed Mohammed</p>
+
+                <p>05. Tasneem Ahmed Kamel Tohamy</p>
+
+                <p>06. Hasnaa Emad Saad El-Din</p>
+
+                <p>07. Sama Mohammed Saad Mohammed</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h3>✦ RIGHTS QUEST</h3>
+
+        <p>Learn your rights. Respect everyone's rights.</p>
+
+        <small>THE ULTIMATE HUMAN RIGHTS ADVENTURE</small>
+
+    </footer>
+
+    <script src="script.js"></script>
+    ```
+
+    \
+</body>
+\
+
+</html>
